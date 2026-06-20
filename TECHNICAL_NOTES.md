@@ -258,3 +258,7 @@ analyst_team -> reviewer_agent
 預設不需要 API key；如果要啟用 LLM 或 embedding，請看：
 
 - [OPTIONAL_LLM_SETUP.md](OPTIONAL_LLM_SETUP.md)
+
+如果要看「主流 AI agent workflow」和本專案程式碼的逐項對照，請看：
+
+- [AGENT_WORKFLOW_GUIDE.md](AGENT_WORKFLOW_GUIDE.md)

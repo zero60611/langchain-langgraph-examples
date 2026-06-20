@@ -593,3 +593,7 @@ graph.invoke(input_state, config=config)
 - [examples/agent_workflow_memory_graph.py](examples/agent_workflow_memory_graph.py)
 
 它用 `conversation_memory` 保存使用者問題與 assistant 回答，並用 reviewer loop 讓答案不合格時回到前面的 node 重新搜尋與修正。
+
+更完整的 agent workflow 架構與程式碼對照請看：
+
+- [AGENT_WORKFLOW_GUIDE.md](AGENT_WORKFLOW_GUIDE.md)
