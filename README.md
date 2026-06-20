@@ -73,4 +73,6 @@ response = chain.invoke({"question": state["question"], "market_data": data})
 
 如果你主要想理解本範例用到的 LangGraph 方法與用途，請看 [LANGGRAPH_METHODS.md](LANGGRAPH_METHODS.md)。
 
+如果你想了解這個專案和主流 AI agent workflow 的對應關係，請看 [AGENT_WORKFLOW_GUIDE.md](AGENT_WORKFLOW_GUIDE.md)。
+
 如果 README 下方在某些 Windows 終端顯示亂碼，請以 `TECHNICAL_NOTES.md` 為準；範例程式本身已加入繁體中文註解。
