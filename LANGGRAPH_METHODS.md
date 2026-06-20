@@ -567,3 +567,29 @@ compile = 把流程圖變成可執行 graph
 invoke = 執行 graph，輸入初始 state，回傳最終 state
 Reducer = 同一欄位被多個 node 更新時的合併規則
 ```
+
+## 18. Checkpointer 與 Thread ID
+
+如果你想讓下一個 prompt 接續上一輪 state，需要在 compile 時加 checkpointer：
+
+```python
+from langgraph.checkpoint.memory import InMemorySaver
+
+checkpointer = InMemorySaver()
+graph = builder.compile(checkpointer=checkpointer)
+```
+
+執行時要提供 `thread_id`：
+
+```python
+config = {"configurable": {"thread_id": "demo-user-zero60611"}}
+graph.invoke(input_state, config=config)
+```
+
+同一個 `thread_id` 會接續同一條對話 state。
+
+本專案範例：
+
+- [examples/agent_workflow_memory_graph.py](examples/agent_workflow_memory_graph.py)
+
+它用 `conversation_memory` 保存使用者問題與 assistant 回答，並用 reviewer loop 讓答案不合格時回到前面的 node 重新搜尋與修正。

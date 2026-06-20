@@ -237,3 +237,24 @@ analyst_team -> reviewer_agent
 
 這是 LangGraph 很重要的模式：不要在 node 裡寫一個很大的 `while`，
 而是把「是否繼續」交給 conditional edge，由 state 控制流程。
+
+## 11. Agent Workflow：跨 Prompt 記憶、搜尋、推理與 Loop
+
+更完整的 agent workflow 範例請看：
+
+- [examples/agent_workflow_memory_graph.py](examples/agent_workflow_memory_graph.py)
+
+這個範例示範：
+
+- 用 `InMemorySaver` 作為 checkpointer。
+- 用 `thread_id` 區分不同對話。
+- 用 `conversation_memory` 保存多輪 prompt 的狀態。
+- 用 retriever node 搜尋相關知識。
+- 用 draft node 產生答案。
+- 用 reviewer node 檢查答案是否足夠。
+- 用 `add_conditional_edges()` 不合格就 loop 回去重做。
+- 可選擇接 `ChatGroq` 與 `HuggingFaceEmbeddings`。
+
+預設不需要 API key；如果要啟用 LLM 或 embedding，請看：
+
+- [OPTIONAL_LLM_SETUP.md](OPTIONAL_LLM_SETUP.md)
